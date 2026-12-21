@@ -16,7 +16,7 @@ Quando l'utente scrive "vai con la pagina NN" o "vai con la prossima" (o simile)
 **Altrimenti** non lavorarla qui:
 1. Scegliere la pagina: quella indicata, oppure per "la prossima" la prima non fatta e non "in corso" in `stato.md`. Se `stato.md` non basta, guardare la lista Basecamp.
 2. Segnarla "in corso" in `stato.md`.
-3. Aprire la sessione con `mcp__ccd_session__start_session`: `initiation` "user_asked" (la frase dell'utente e' la richiesta), `context` "fresh", titolo "<CLIENTE> - Pagina NN", `name` "pagina-NN", nessun `model` o `effort` diverso. Nel `prompt`: "SESSIONE DEDICATA alla pagina NN. Carica la skill `catalogo` e segui il flusso fino alla consegna, generazione compresa.", piu' id del to-do se noto e note dell'utente. In `background`: catalogo, scadenza, regole fisse in breve.
+3. Aprire la sessione con `mcp__ccd_session__start_session`: `initiation` "user_asked" (la frase dell'utente e' la richiesta), `context` "fresh", titolo "<CLIENTE> - Pagina NN", `name` "pagina-NN", `model` "claude-sonnet-5-5" (regola dell'utente, 2026-12-21, per consumare meno abbonamento). Opus, cioe' senza `model`, solo se l'utente dice che la pagina e' difficile o se una pagina fatta con Sonnet e' stata respinta. Nessun `effort` diverso. Nel `prompt`: "SESSIONE DEDICATA alla pagina NN. Carica la skill `catalogo` e segui il flusso fino alla consegna, generazione compresa.", piu' id del to-do se noto e note dell'utente. In `background`: catalogo, scadenza, regole fisse in breve.
 4. La chat nuova compare annidata sotto quella che la apre: se questa e' gia' nella sezione del cliente non serve spostare nulla (lo strumento rifiuta). Altrimenti staccarla con `mcp__ccd_session_mgmt__detach_session` e poi spostarla nella sezione del cliente con `mcp__ccd_sidebar__move_sessions` (cercarla con `mcp__ccd_sidebar__list_sections`).
 5. Rispondere in una riga con il link alla chat. Non seguirne l'avanzamento.
 
@@ -47,7 +47,7 @@ Correzioni a una pagina gia' aperta: si fanno nella sua chat.
 6. **Genera**: `bash genera.sh grezza` dentro `Scratch/pNN/` (timeout 10 minuti). Guardare `p_grezza.jpg`.
    Se la misura e' sbagliata: costruire una traccia con la borsa incollata alla scala giusta e usarla come immagine 1 (`esempi/traccia.py`).
 7. **Monta**: scrivere `maschera.json`, poi `componi.py`. **Usare sempre `componi.py`, non riscrivere il montaggio da capo**: se serve un pezzo in piu' di maschera, aggiungere un poligono o una linea in `maschera.json`. Lo script allinea con SIFT e usa ECC solo come rifinitura (sulla 57 ECC da solo aveva sbagliato); stampa lo scarto e avvisa se l'allineamento e' dubbio. Riempie i poligoni uno per volta (sulla 57 uno script riscritto li passava insieme e le zone sovrapposte si annullavano, lasciando un buco). Attesi scarto basso, nessun avviso e 0 pixel diversi fuori maschera. La maschera deve coprire vecchia borsa, vecchi manici e nuova borsa con margine: se il bordo di un manico esce sfumato, allargarla.
-8. **Controlla la misura sul finale, su tutti i pezzi** (2026-12-21: sulla 57 era giusto il corpo ma la tracolla era lunga il 10-12% e l'ha vista l'utente). Scrivere nel messaggio una tabellina still life / finale, in cm, per: larghezza e altezza del corpo, lunghezza della tracolla o del manico (dall'attacco al punto piu' alto), larghezza della tracolla, logo (citta' rispetto al marchio). Larghezza della borsa in px (spazio 1280) diviso px/cm misurati sulla testa (vertice-mento circa 22,3 cm). Sulla 73 una stima a occhio di 16 px/cm era sbagliata (erano 13,5): la borsa e' uscita +30% e la referente l'ha notato. Se lo scarto supera circa il 10%, rifare.
+8. **Controlla la misura sul finale, su tutti i pezzi** (2026-12-21: sulla 57 era giusto il corpo ma la tracolla era lunga il 10-12% e l'ha vista l'utente). Scrivere nel messaggio una tabellina still life / finale, in cm, per: larghezza e altezza del corpo, lunghezza della tracolla o del manico (dall'attacco al punto piu' alto), larghezza della tracolla, logo (scritta piccola rispetto al marchio). Larghezza della borsa in px (spazio 1280) diviso px/cm misurati sulla testa (vertice-mento circa 22,3 cm). Sulla 73 una stima a occhio di 16 px/cm era sbagliata (erano 13,5): la borsa e' uscita +30% e la referente l'ha notato. Se lo scarto supera circa il 10%, rifare.
    **Controlla pezzo per pezzo**, uno zoom per ciascuno, e nominarli nel messaggio come spuntati: corpo, chiusura e logo, ogni attacco della tracolla (anelli, fibbie, passanti), tutta la tracolla fino alla spalla, lembi e pattine (sulla 76 mancava un lembo staccato della tracolla ed era stato detto "pulita"). Poi: bordi, tessuto ricostruito, bottoni o metalli inventati, granelli chiari, cuciture del colore giusto, colore contro il campione del catalogo, misura.
 8b. **Blocco posa**: confrontare `c_full.jpg` con lo scatto originale. NON consegnare se anche uno solo e' vero:
    - il manico o la tracolla e' interrotto, finisce nel nulla, o passa davanti a un braccio o a una mano che prima lo copriva;
@@ -80,7 +80,7 @@ Correzioni a una pagina gia' aperta: si fanno nella sua chat.
 - `prepara.py` nella cartella della pagina
 - `guida.py` legge `guida.json`, `scatto.jpg`, `still.jpg`; scrive `up/5_guida.jpg` e `c_guida.jpg`. Coordinate dello still life in spazio 1068 px (`p_still.jpg`), dello scatto in spazio 1280 px. `angolo` positivo = orario
 - `genera.sh NOME` (si ferma se mancano guida o campi del prompt; `SENZA_GUIDA=1` solo con l'ok dell'utente)
-- `componi.py` legge `scatto.jpg`, `grezza.png`, `maschera.json`; scrive `comp.png`, `orig4k.png`, `mask.png`, `c_full.jpg` e gli zoom
+- `componi.py` legge `scatto.jpg`, `grezza.png`, `maschera.json`; scrive `comp.png`, `orig4k.png`, `mask.png`, `c_full.jpg`, gli zoom e `c_foglio.jpg` (tutti gli zoom in un'immagine)
 - `esporta.py NN [file.png]` scrive nella cartella superiore, cioe' `Scratch/`
 
 `maschera.json`: `{"poligoni": [[[x,y],...]], "linee": [{"punti": [[x,y],...], "spessore": 32}], "zoom": {"borsa": [x0,y0,x1,y1]}}`. Vedi `esempi/maschera.json`.
@@ -91,8 +91,12 @@ Nessun file esistente si sovrascrive, nemmeno i propri in `Scratch/`: nuove vers
 ## Messaggi
 Corti, scritti una volta sola (non ripetere lo stesso testo prima e dopo le immagini). In fondo: fatto / da decidere.
 
-## Risparmio
-Scrivere pochi passaggi e raggruppare i comandi; guardare poche immagini per volta; non rileggere gli esempi se non servono.
+## Risparmio (regola dell'utente, 2026-12-21: una pagina non deve pesare piu' di circa l'1-1,5% del limite settimanale)
+Prima del 2026-12-21 una pagina normale costava circa il 2% della settimana, una difficile 4-8%: quasi tutto in giri di post-produzione e immagini guardate in grande.
+- **Tetto di consumo**: a inizio pagina leggere la percentuale settimanale con `mcp__ccd_session_mgmt__get_usage` e annotarla. Prima di ogni nuovo giro di ritocco rileggerla: se la pagina ha gia' consumato piu' di 1,5 punti, fermarsi, dire a che punto e' e chiedere se continuare.
+- **Tetto ai ritocchi locali**: al massimo due tentativi per lo stesso difetto. Se non basta, fermarsi e proporre una rigenerazione con guida corretta (circa 2 crediti Higgsfield, che di solito costano meno di altri giri).
+- **Immagini**: per il controllo guardare `c_foglio.jpg` (tutti gli zoom prima/dopo in un'unica immagine, la fa `componi.py`) invece dei singoli `c_*.jpg`. Aprire a piena risoluzione solo il dettaglio dubbio, ritagliato. Le anteprime per le misure a mezza risoluzione.
+- Scrivere pochi passaggi e raggruppare i comandi in uno solo; non rileggere gli esempi se non servono; non rifare uno script da capo se basta cambiare un numero.
 
 ## Errori gia' visti
 - Misurare anche tracolla e manici contro lo still life, non solo il corpo. Separare la pelle dall'ombra sul tessuto, che falsa la larghezza.

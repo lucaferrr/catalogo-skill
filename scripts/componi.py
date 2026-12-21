@@ -33,3 +33,14 @@ def box(i,x0,y0,x1,y1,wd): z=i[int(y0*sy):int(y1*sy),int(x0*s):int(x1*s)]; retur
 v=R.copy(); cn,_=cv2.findContours(m,0,1); cv2.drawContours(v,cn,-1,(0,255,255),5); h9=round(900*H/W)
 Image.fromarray(np.hstack([cv2.resize(x,(900,h9),interpolation=cv2.INTER_AREA) for x in (v,R)])).save('c_full.jpg',quality=92)
 for n,b in J.get('zoom',{}).items(): Image.fromarray(np.hstack([box(i,*b,800) for i in (O,R)])).save(f'c_{n}.jpg',quality=92)
+# Foglio unico per il controllo: tutti gli zoom (prima | dopo) in una sola immagine larga 1560 px, da guardare al posto dei singoli c_*.jpg
+P=[]
+for n,b in J.get('zoom',{}).items():
+    t=np.hstack([box(i,*b,380) for i in (O,R)]); t=np.vstack([np.full((34,t.shape[1],3),255,np.uint8),t]); cv2.putText(t,n+'  prima | dopo',(8,25),0,.8,(0,0,0),2); P.append(t)
+if P:
+    righe=[]
+    for i in range(0,len(P),2):
+        r=P[i:i+2]; hh=max(x.shape[0] for x in r); r=[np.vstack([x,np.full((hh-x.shape[0],x.shape[1],3),255,np.uint8)]) for x in r]
+        if len(r)==1: r.append(np.full((hh,r[0].shape[1],3),255,np.uint8))
+        righe.append(np.hstack([r[0],np.full((hh,40,3),255,np.uint8),r[1]]))
+    Image.fromarray(np.vstack(righe)).save('c_foglio.jpg',quality=88); print('foglio controllo: c_foglio.jpg')
