@@ -1,0 +1,27 @@
+Localized retouching on a luxury fashion catalogue photograph. Image 1 is the photograph to edit; only the bag and its handles or strap may change. Image 2 is the product to insert: use it for construction, material, colour and hardware, NOT for its pose. Image 3 shows enlarged details of the same product. Image 4 is {{ruolo immagine 4, es. the catalogue colour reference, only for colour}}. Image 5 is a rough paste-up over the photograph: use it ONLY for size, position, tilt, perspective and for what is in front of what, not for finish or light.
+
+REMOVE completely the old bag of image 1: {{corpo, manici, fibbie, pendenti, punte della vecchia borsa}}. Nothing of it remains.
+
+BAG, faithful to images 2 and 3: {{tipo, misure L x H x P in cm, forma, patta, cuciture, tasche, pezzo per pezzo}}. It does NOT have: {{cio' che non c'e'}}.
+
+HARDWARE: {{chiusura, fibbie, anelli, forma e colore del metallo}}.
+
+HANDLE OR STRAP: {{quanti, larghezza in cm, materiale, attacchi}}. Path, section by section: {{es. it rises from the left ring, passes over the forearm, disappears behind the elbow, reappears below it and reaches the right ring}}. It is one continuous piece, really attached at both ends, with no loose stump and no break. Where an arm, hand or hair hides it, it stays hidden.
+
+LOGO: {{testo, posizione, colore, proporzione tra le righe}}. Straight, crisp, correctly spelled, as in image 3, never mirrored. No other text anywhere.
+
+COLOUR: {{nome, RGB su luce, mezzi toni, pieghe, cuciture}}. All parts of the bag are the same material and tone. Not {{colori da evitare}}.
+
+POSE AND PERSPECTIVE, critical: same as the old bag in image 1 and as image 5. The base slopes {{gradi e verso}}, the visible side gusset is on the {{left / right}}. Image 2 shows the bag hanging straight and frontal: do NOT copy that pose.
+
+IN FRONT OF THE BAG: {{es. her right sleeve and elbow cover the right part of the bag}}. These parts stay in front, untouched, exactly as in image 1. The bag never covers them.
+
+SIZE IS CRITICAL: match image 5. The body spans from {{x1}} to {{x2}} percent of the image width, its lowest point is at {{y}} percent of the image height.
+
+RECONSTRUCT where the old bag was and the new one is not: {{tessuti, pieghe, tasche, bordi, sfondo}}, continuing seamlessly in register with image 1.
+
+PHOTOGRAPHIC REALISM: the bag looks photographed in place, with the same lens, focus, sharpness and light as image 1. Real weight, natural folds, the opening falls with gravity, fine natural grain, soft contact shadows of the body and arm on the bag and of the bag on the clothes. Never a flat cut-out, never painted or plastic.
+
+Everything else stays exactly as in image 1: {{persona, viso, capelli, pelle, mani, abiti}}, background, colours, light, framing. No crop, no zoom, no added text or objects.
+
+Keep the exact pixel alignment, scale and position of the person and of the frame of image 1.

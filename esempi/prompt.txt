@@ -1,0 +1,21 @@
+Localized retouching on a luxury fashion catalogue photograph. Image 1 is the photograph to edit; only the bag and its straps may change. Image 2 is the product still life of the bag to insert, in its black colour. Image 3 is a close-up of the same bag. Image 4 shows the same black bag in the catalogue.
+
+Remove the black bag with pockets, buckles and hanging straps completely, including its two thin shoulder straps and the long strap end hanging over the coat, and replace it with the exact black bag of images 2, 3 and 4.
+
+BAG, faithful to images 2 and 3: soft structured shoulder bag, 35 cm wide x 19.5 cm high x 13 cm deep, clearly wider than high. A large smooth flap with rounded lower corners covers the upper two thirds of the front, with one line of fine stitching along its edge and a gently curved lower edge. One vertical leather band about 3 cm wide comes from the back over the top, runs down the centre of the flap and ends in a vertical rectangular polished silver metal turn-lock clasp, made of a small upper plate and a longer lower plate with one round cylindrical knob, overlapping the lower edge of the flap. Soft gathered side gussets with natural folds. No other pockets, no buckles, no hanging strap ends, no studs, no snap buttons on the bag.
+
+TAG: one small black leather trapezoid key tag hangs on a thin leather lace from the handle ring on the right, resting on the flap to the right of the clasp band, with small silver lettering BRAND and CITY below it, and a silver ring at its lower edge, exactly as in image 3.
+
+HANDLE: one single long round tubular leather handle, about 2 cm thick, same black leather. Each end is attached to the top of the bag by a silver D-ring with a small leather tab. Only one handle, not two.
+
+COLOUR: deep neutral black leather, as in images 2 and 4, smooth fine-grain calf with soft grey highlights on the folds so that flap, band and stitching stay readable. Stitching is black, tonal. Not brown, not blue. All metal is polished silver, never gold.
+
+HOW IT IS WORN: same pose as image 1. The single handle passes over the same shoulder along the same line as the original straps, in front of the shoulder and behind the upper arm, and goes down to the two rings on the top of the bag. The bag hangs at her side under the elbow, in the same place and with the same tilt and perspective as the original bag, front facing the camera, the upper right part partly hidden behind her sleeve and arm exactly as in image 1. Natural gravity and weight, same soft studio light, soft contact shadows on the coat.
+
+SIZE IS CRITICAL: the new bag is smaller than the one in image 1. Its body is about 12 percent shorter than the original bag, measured along its tilted length, and its height is less than the length of her head from crown to chin. In the frame, the body spans from about 16 percent to about 55 percent of the image width, and its lowest point is at about 85 percent of the image height.
+
+Where the old bag, its straps and the hanging strap end are removed, rebuild the dark grey technical coat, its back outline, its flap pocket with the single snap button and the plain light grey background so that fabric, seams, folds and outlines continue seamlessly, in perfect register with image 1.
+
+Everything else stays exactly as in image 1: the woman, face, hair, skin, coat, black gloves, yellow skirt, background, colours, light, framing. No crop, no zoom, no added text.
+
+Keep the exact pixel alignment, scale and position of the woman and of the frame of image 1.
